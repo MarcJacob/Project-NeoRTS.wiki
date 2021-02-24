@@ -11,3 +11,9 @@ The *Client* is the only one of the three Project that directly relies on and ru
 Very quickly in development, a need arose to split the Client management code (at the time mostly concentrated within *GameClient*) within multiple classes housing code for the set of data and behaviors needed when the *Client* is in a certain... *State*.
 
 A *Client State* does not pay taxes or swear homage but it does simplify the construction of the *Client* app in how and when different sub systems get initialized and (re)activated. They can handle any kind of behavior - *MESSAGE* based behaviors, UI interactions (through *UI Modules*), *Manager* interactions (States possess their own *Managers* on top of the *GameClient* singleton object itself also possessing his own. The difference being *GameClient* Managers are permanent, and *Client State* Managers only persist as long as the State itself does. Both can be accessed through the *GameClient*'s *GetManager* function), and sometimes debugging.
+
+# Client-Side Game Simulation
+
+As we make use of the *Lockstep* system, a full *simulation* of a *Match* is ran on the *Client* no matter if we are playing online or offline. The *LocalMatchManager* is a *Manager* whose role is to wrap the *Client*'s unique *Match* object, initialize it, update it, transmit messages...
+
+That *Manager* exists only during the *PlayingState*. If playing Singleplayer, the state creates the *Match Start Data* and transmits it to the manager to initialize the *Match* with and start playing. If playing Multiplayer, the *Match* and its Manager are primed to receive that data from a *Message* instead, and until that point are put in a waiting state. Once overhauled the *LocalMatchManager* will probably be created and primed for either mode of play by a *LoadingState* with the *PlayingState* only starting once the *Match* has its data and is starting its update cycle.
