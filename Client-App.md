@@ -17,3 +17,10 @@ A *Client State* does not pay taxes or swear homage but it does simplify the con
 As we make use of the *Lockstep* system, a full *simulation* of a *Match* is ran on the *Client* no matter if we are playing online or offline. The *LocalMatchManager* is a *Manager* whose role is to wrap the *Client*'s unique *Match* object, initialize it, update it, transmit messages...
 
 That *Manager* exists only during the *PlayingState*. If playing Singleplayer, the state creates the *Match Start Data* and transmits it to the manager to initialize the *Match* with and start playing. If playing Multiplayer, the *Match* and its Manager are primed to receive that data from a *Message* instead, and until that point are put in a waiting state. Once overhauled the *LocalMatchManager* will probably be created and primed for either mode of play by a *LoadingState* with the *PlayingState* only starting once the *Match* has its data and is starting its update cycle.
+
+## Client-Related Pages:
+
+- [Pawn System](https://github.com/MarcJacob/Project-NeoRTS/wiki/Pawn-System) : How the Client displays the current Game State
+- [UI Management](https://github.com/MarcJacob/Project-NeoRTS/wiki/UI-Module-System)
+- [Game Data & Editor Code](https://github.com/MarcJacob/Project-NeoRTS/wiki/Game-Data-&-Editor-Code) : Although Game Data concerns both the Client and Server, creating and editing that data is done on the Client Unity project through Editor code
+- [Common Code (shared with Server)](https://github.com/MarcJacob/Project-NeoRTS/wiki/Common-Code)
