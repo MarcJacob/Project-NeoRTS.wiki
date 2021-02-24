@@ -1,0 +1,12 @@
+# Managers
+
+Throughout the entire code base, there's **extensive** use of *Manager* objects. A *Manager* defines a single or multiple behavior over time and / or in reaction to events that require persistent data. In this codebase, every manager has the possibility of overriding a set of functions:
+
+- Start, Update and End. Pretty self-explanatory: whoever "owns" the *Manager* calls these to start, update (given a deltatime) and "end" (IE deinitialize) the State.
+- RegisterMessageReception & UnregisterMessageReception : These have to do with the *Message Dispatching* system. In the code base there exists an extensively used *MessageDispatcher* object type whose role is to store a list of Registered *Message Handlers* that it calls, passing in the *MESSAGE* structure, depending on the kind of registration that handler went for (*Header registration* = React to Messages of a certain Header / range of headers, *All* = React to all Messages, *Channel* = React to all Messages whose metadata indicate they were received on a specific Channel ID). Because *Managers* must NOT know about their owner directly (IE Direct reference to what owns them are forbidden for greatest flexibility) the way they are allowed to react to messages is by being allowed to register and unregister themselves on a Dispatcher object that whatever owns them passes to them using this function.
+
+What *Managers* do around the code base is extremely diverse and there are many layers : *Managers* can be found on the highest level (owned by the global management class like GameClient) just as well as on much lower levels (Match objects that are themselves usually owned by a manager, have their own Managers !). They're a cornerstone of the "control flow" of the software.
+
+### Manager Containers
+
+Most of the time *Managers* are not owned directly, but rather through a *ManagerContainer* object so that changing what Managers something contains can be changed just by modifying that thing's construction code rather than its class definition (which I personally consider to be cleaner). When using that container, specific *Manager* objects can be queried using the *GetManager*\<Type\>() function that simply returns the first Manager of that type contained within. If none are found it returns null. This might be the one drawback of this approach : without the specific *Manager* types being present in the class definition, we are not strictly speaking guaranteed that it is, in fact, owned by objects of that class.
