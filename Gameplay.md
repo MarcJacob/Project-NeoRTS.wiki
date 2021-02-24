@@ -7,6 +7,7 @@ All code relevant to / contained within *Match* objects:
 - [Managers](https://github.com/MarcJacob/Project-NeoRTS/wiki/Managers) : The Match Object has its own set of Managers
 - [Objects & Memory](https://github.com/MarcJacob/Project-NeoRTS/wiki/Objects-&-Memory) : The Match's current State is the sum of its Objects.
 - [Workers](https://github.com/MarcJacob/Project-NeoRTS/wiki/Workers) : The vast majority of Match features are simulated by *Workers*
+- [Synchronization](https://github.com/MarcJacob/Project-NeoRTS/wiki/Synchronization)
 
 Link to current Feature Examples:
 
