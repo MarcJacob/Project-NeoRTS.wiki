@@ -10,3 +10,9 @@ Development was entirely streamed on my Twitch channel : https://www.twitch.tv/H
 
 Because of my break in streaming, and because I'd probably start again from scratch anyway, development of this framework is suspended.
 
+The Neo RTS framework is my attempt at building my very own Online RTS game in the cleanest way I could achieve, without using any third party libraries other than Unity itself, and only for the Client (no Unity code is strictly speaking used outside the Client code base, although they might still have a reference to it that I forgot to remove).
+
+The only language used across the entirety of the code (to my regret, see the last section) is C#, including so-called "unsafe" code. All network communications go through my custom made network solution that relies only on the C# socket API, for now using only TCP.
+
+The code is split into three different projects : the *Client*, the *Server* and the *Commons*.
+
