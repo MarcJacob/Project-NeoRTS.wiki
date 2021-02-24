@@ -1,5 +1,0 @@
-# Client-Side Game Simulation
-
-As we make use of the *Lockstep* system, a full *simulation* of a *Match* is ran on the *Client* no matter if we are playing online or offline. The *LocalMatchManager* is a *Manager* whose role is to wrap the *Client*'s unique *Match* object, initialize it, update it, transmit messages...
-
-That *Manager* exists only during the *PlayingState*. If playing Singleplayer, the state creates the *Match Start Data* and transmits it to the manager to initialize the *Match* with and start playing. If playing Multiplayer, the *Match* and its Manager are primed to receive that data from a *Message* instead, and until that point are put in a waiting state. Once overhauled the *LocalMatchManager* will probably be created and primed for either mode of play by a *LoadingState* with the *PlayingState* only starting once the *Match* has its data and is starting its update cycle.
