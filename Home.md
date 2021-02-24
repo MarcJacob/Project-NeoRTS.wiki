@@ -18,3 +18,13 @@ The only language used across the entirety of the code (to my regret, see the la
 
 The code is split into three different projects : the *Client*, the *Server* and the *Commons*.
 
+## First Time ?
+
+The best way to read this wiki is probably the following:
+
+- Read about the [Client App page](https://github.com/MarcJacob/Project-NeoRTS/wiki/Client-App) without going deeper
+- Same with the [Server App page](https://github.com/MarcJacob/Project-NeoRTS/wiki/Server-App-&-Net-Architecture), with the Architecture part being a possible skip
+- Read in-depth about the [Common Code](https://github.com/MarcJacob/Project-NeoRTS/wiki/Common-Code)
+- Come back to reading purely Client related & Server related code now that you have the full context of its place
+
+Untested as yet, but this was how the code base was presented on the [ReadMe page](https://github.com/MarcJacob/Project-NeoRTS) before its contents were moved to this Wiki.
