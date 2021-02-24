@@ -1,0 +1,3 @@
+# Gameplay
+
+A game using the NeoRTS framework runs its actual "Simulation" gameplay code using a *Match* object. A Match object, upon being fed *Start data* (which, as of now, contains all starting *Objects*), starts simulating a game using a mix of *Managers*, *Workers* and the *Object Memory*. Currently, a Match only ever ends if one of its players disconnects from the server (the match is thus ended externally). It never ends in Singleplayer as for now the only way of leaving the game at that point is to close it entirely: current code is lacking an endogenous end condition.
