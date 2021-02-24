@@ -1,4 +1,6 @@
-### Communication
+# Communication
+
+## Channels 
 
 Building an Online game, you are better off developing with the Clients / Server(s) duality in mind from the start. "Converting" code from Singleplayer to Multiplayer, whatever that means, ranges from headache-inducing to straight up impossible. This means the more you wait before putting your (and your teammate(s)'(s)) mind(s) in the paradigm of building a multiplayer game that will at some point have to rely on data synchronization and security, the more work you create for yourself down the road. And that's more of an exponential relationship than a linear one...
 
@@ -13,6 +15,8 @@ Although currently there is such a *Channel* type that uses a TCP connection and
 It was crude, but it worked: the transition to networked communications was almost entirely seamless, and a surprisingly small percentage of the code base was really affected.
 
 Nowadays, the *Client* even still uses that simple *Channel* type, and it's paired with... *itself*. And there's two of these channels. The reason for that will be explained in the Gameplay / Simulation section.
+
+## Message Packers
 
 In order to create and decode *MESSAGE* data structures, a whole other layer of abstraction called *Message Packers* is used. *Message Packers* define an encoding & decoding scheme from a data structure of a certain "format" (simplest "format" being *unmanaged* structures that can all just be directly reduced to a single sequence in memory) to a byte array (returned as a *MESSAGE* to include meta data such as the **Header**) and back.
 
